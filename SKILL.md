@@ -161,23 +161,29 @@ Knowledge_Library/[行业或领域名称]_知识梳理_[YYYYMMDD]/
 脑图和 Roadmap **直接出成图片文件**，不要只给 Markdown、也不要让用户自己去 Xmind / markmap 里导一遍。
 skill 目录下自带 `scripts/`，零依赖（只用 Python 标准库 + 系统已装的 Chrome 无头模式），不需要 npm 装任何东西。
 
-**一条命令搞定**（把本次主题的归档文件夹路径传进去，自动识别文件名里带「思维导图/脑图/大纲」和「roadmap/路线/路径」的文档）：
+**一条命令搞定，默认直接出深色版**（把本次主题的归档文件夹路径传进去，自动识别文件名里带「思维导图/脑图/大纲」和「roadmap/路线/路径」的文档）：
 
 ```bash
 bash <skill目录>/scripts/build_images.sh "Knowledge_Library/[主题]_知识梳理_[日期]"
 ```
 
-产出写到该目录的 `images/` 下：`脑图.svg` / `脑图.png` / `roadmap.svg` / `roadmap.png`（PNG 默认 2x 高清，可直接发微信、贴 PPT、当封面）。
+产出写到该目录的 `images/` 下：`脑图.svg` / `脑图.png` / `roadmap.svg` / `roadmap.png`——**这就是深色版**，默认行为，不用额外加参数（PNG 默认 2x 高清，可直接发微信、贴 PPT、当封面，深色更适合做视频/自媒体封面，视觉冲击力更强）。
 
-**单独调用：**
+**出完深色版之后，主动问用户一句"要不要再出一版浅色的？"**，需要的话再加 `--theme light` 补一版，文件名自动带 `_light` 后缀，不会覆盖默认的深色版：
 
 ```bash
-python3 scripts/mindmap_svg.py 01_思维导图层级大纲.md -o 脑图.svg --layout both   # both=左右对称脑图；lr=从左到右树状
-python3 scripts/roadmap_svg.py 04_Roadmap路线图.md   -o roadmap.svg --per-row 3
-bash    scripts/svg2png.sh     脑图.svg 脑图.png 2                                # 最后的 2 是缩放倍数
+bash <skill目录>/scripts/build_images.sh "Knowledge_Library/[主题]_知识梳理_[日期]" --theme light
 ```
 
-两个脚本都支持 `--theme dark`（深色版，适合做视频封面/深色 PPT）。
+产出：`脑图_light.svg/png`、`roadmap_light.svg/png`。
+
+**单独调用（同样默认深色，加 `--theme light` 出浅色）：**
+
+```bash
+python3 scripts/mindmap_svg.py 01_思维导图层级大纲.md -o 脑图.svg --layout both --theme dark   # both=左右对称脑图；lr=从左到右树状
+python3 scripts/roadmap_svg.py 04_Roadmap路线图.md   -o roadmap.svg --per-row 3 --theme dark
+bash    scripts/svg2png.sh     脑图.svg 脑图.png 2                                            # 最后的 2 是缩放倍数
+```
 
 ### 输入格式约定（写文档时就按这个格式写，才能直接出图）
 
@@ -203,8 +209,8 @@ bash    scripts/svg2png.sh     脑图.svg 脑图.png 2                          
 ```
 
 ### 出图后的动作
-1. 用 SendUserFile / 图片查看把 PNG 发给用户看一眼，别只报路径。
-2. 主动问一句"配色和详略要不要调？要不要深色版？"——调整只需改参数重跑，成本很低。
+1. 用 SendUserFile / 图片查看把（默认深色版）PNG 发给用户看一眼，别只报路径。
+2. 主动问一句"要不要再出一版浅色的？详略要不要调？"——需要浅色版就按上面「出完深色版之后」的方式补一版，调整只需改参数重跑，成本很低。
 3. 若脚本报没找到浏览器（返回码 3），SVG 仍然是有效交付物：双击用浏览器打开即可，也能直接拖进 Keynote / PPT / 飞书文档。
 
 ## 六大理论依据
